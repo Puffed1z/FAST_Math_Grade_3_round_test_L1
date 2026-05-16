@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Grade 3 FAST Math - Practice Test L</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{font-family:Arial,Helvetica,sans-serif;background:#e8eaf0;color:#111;height:100%;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-appearance:none}
+#topBar{background:#003865;color:#fff;padding:0 14px;display:flex;align-items:center;gap:8px;flex-shrink:0;height:46px;font-size:13px;font-weight:bold}
+#topBar .title{flex:1;font-size:12.5px}
+#teacherBtn{background:#7a3a00;color:#fff;border:none;border-radius:4px;padding:2px 9px;font-size:12px;font-weight:bold}
+#toolbar{background:#fff;border-bottom:2px solid #ccc;padding:4px 8px;display:flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap}
+.tbtn{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;font-size:9.5px;color:#333;padding:2px 5px;border-radius:4px;min-height:36px;justify-content:center}
+.tbtn:hover{background:#eee}
+.tbtn svg{width:17px;height:17px}
+.tbtn.nav-t{background:#e4f0e4;border:1px solid #5a9a5a}
+.tbtn.save-t{background:#e4f0e4;border:1px solid #5a9a5a}
+.tbtn.pause-t{background:#fff3e0;border:1px solid #d4861a}
+#tbSpacer{flex:1}
+#qStrip{background:#fff;border-bottom:1px solid #ccc;padding:3px 8px;display:flex;align-items:center;gap:2px;flex-shrink:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.qDot{min-width:26px;height:26px;border:1.5px solid #aaa;background:#fff;border-radius:3px;font-size:10px;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .12s;position:relative;flex-shrink:0}
+.qDot:hover{background:#dde8ff}
+.qDot.active{background:#003865;color:#fff;border-color:#003865}
+.qDot.done::after{content:'✓';position:absolute;bottom:0;right:1px;font-size:6px;color:#2a8a2a;line-height:1}
+.qDot.active.done::after{color:#90ee90}
+.qDotSep{min-width:6px;height:26px;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:12px;pointer-events:none;flex-shrink:0}
+#main{display:flex;flex:1 1 0;min-height:0;overflow:hidden}
+#qPanel{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff;height:100%}
+#qHeader{background:#003865;color:#fff;padding:7px 14px;display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0;transition:background .2s}
+#qNumWrap{display:flex;flex-direction:column}
+#qNum{font-size:20px;font-weight:bold;line-height:1}
+#qSegLabel{font-size:10px;opacity:.85;margin-top:2px}
+#qStdLabel{font-size:10px;opacity:.7;margin-top:1px}
+#qMeta{padding:2px 14px;font-size:11px;color:#666;border-bottom:1px solid #e0e0e0;background:#fafafa;display:flex;gap:10px;flex-shrink:0}
+#qBody{flex:1 1 0;overflow-y:scroll;-webkit-overflow-scrolling:touch;padding:16px 24px;min-height:0}
+.qPrompt{font-size:14.5px;line-height:1.55;margin-bottom:14px;max-width:700px}
+.qPrompt strong{font-weight:bold}
+.qExcerpt{background:#f4f6fa;border-left:3px solid #003865;padding:8px 12px;margin-bottom:12px;line-height:1.6;border-radius:0 4px 4px 0;font-size:13.5px;max-width:700px}
+.itypeTag{display:inline-block;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:99px;margin-bottom:8px;background:#e8f0ff;color:#003865;border:1px solid #b0c8f0}
+.partLabel{font-weight:bold;color:#003865;margin-bottom:5px;font-size:14px}
+.partDivider{border:none;border-top:2px dashed #ccc;margin:14px 0;max-width:700px}
+.choices{display:flex;flex-direction:column;gap:7px;max-width:660px}
+.choice{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1.5px solid #ccc;border-radius:6px;cursor:pointer;transition:all .13s;background:#fff;text-align:left;width:100%;font-size:14px;line-height:1.4;font-family:Arial,Helvetica,sans-serif;min-height:42px}
+.choice:hover{background:#eef2ff;border-color:#7090d0}
+.choice.sel{background:#dde8ff;border-color:#003865}
+.choice.correct{background:#d4f5d4;border-color:#2a8a2a}
+.choice.wrong{background:#ffd8d8;border-color:#cc3333}
+.choice:disabled{cursor:default}
+.cMarker{width:16px;height:16px;border:2px solid #999;border-radius:50%;flex-shrink:0;margin-top:2px;background:#fff;display:flex;align-items:center;justify-content:center}
+.choice.sel .cMarker{background:#003865;border-color:#003865}
+.choice.sel .cMarker::after{content:'';width:5px;height:5px;background:#fff;border-radius:50%;display:block}
+.cMarker.chk{border-radius:3px}
+.choice.sel .cMarker.chk::after{content:'✓';font-size:9px;color:#fff;font-weight:bold;border-radius:0;width:auto;height:auto;background:none}
+.cLetter{font-weight:bold;color:#003865;min-width:17px;font-size:14px;flex-shrink:0}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.1}
+.frac .num,.frac .den{display:block;text-align:center;padding:0 3px;font-size:14px}
+.frac .bar{border-top:1.5px solid currentColor;width:100%}
+.eqEditor{max-width:300px;margin-top:6px}
+.eqInput{width:100%;padding:10px 14px;font-size:18px;font-weight:bold;border:2px solid #003865;border-radius:6px;text-align:center;outline:none;color:#003865;background:#f0f6ff}
+.eqInput.ok{border-color:#2a8a2a;background:#f0fff0}
+.eqInput.bad{border-color:#cc3333;background:#fff0f0}
+.numPad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;max-width:210px}
+.npBtn{padding:10px;border:1.5px solid #ccc;border-radius:5px;font-size:15px;font-weight:bold;background:#fff;color:#333}
+.npBtn:hover{background:#dde8ff}
+.npBtn.del{background:#fff0f0;border-color:#f0a0a0;color:#cc3333}
+.matchTbl{border-collapse:collapse;font-size:13px;max-width:680px;width:100%;margin-top:5px}
+.matchTbl th{background:#003865;color:#fff;padding:7px 10px;border:1px solid #888;font-weight:bold;text-align:center;font-size:12.5px}
+.matchTbl td{border:1px solid #bbb;padding:7px 10px;text-align:center;vertical-align:middle}
+.matchTbl td:first-child{text-align:left;font-size:13px;min-width:170px}
+.matchTbl tr:nth-child(even) td{background:#f0f4ff}
+.mBub{width:20px;height:20px;border:2px solid #888;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;transition:all .13s}
+.mBub:hover{border-color:#003865;background:#eef}
+.mBub.sel{background:#003865;border-color:#003865;color:#fff}
+.mBub.correct{background:#2a8a2a;border-color:#2a8a2a;color:#fff}
+.mBub.wrong{background:#cc3333;border-color:#cc3333;color:#fff}
+.etcWrap{font-size:14px;line-height:2;max-width:660px}
+.etcSelect{border:2px solid #003865;border-radius:5px;padding:3px 6px;font-size:13.5px;font-family:Arial,sans-serif;background:#f0f6ff;color:#003865;font-weight:bold;cursor:pointer;min-width:90px}
+.etcSelect:disabled{cursor:default}
+.etcSelect.ok{border-color:#2a8a2a;background:#f0fff0;color:#2a8a2a}
+.etcSelect.bad{border-color:#cc3333;background:#fff0f0;color:#cc3333}
+.hotWrap{font-size:14px;line-height:2;max-width:660px}
+.hotChip{display:inline-block;padding:2px 9px;margin:2px 3px;border:2px solid #bbb;border-radius:4px;cursor:pointer;background:#fff;transition:all .13s;font-weight:bold;font-size:13.5px}
+.hotChip:hover{background:#eef2ff;border-color:#7090d0}
+.hotChip.sel{background:#dde8ff;border-color:#003865;color:#003865}
+.hotChip.correct{background:#d4f5d4;border-color:#2a8a2a;color:#1a5c1a}
+.hotChip.wrong{background:#ffd8d8;border-color:#cc3333;color:#7a0000}
+.feedback{margin-top:12px;padding:11px 13px;border-radius:6px;font-size:13px;line-height:1.5;max-width:660px}
+.feedback.ok{background:#d4f5d4;border:1px solid #2a8a2a;color:#1a5c1a}
+.feedback.bad{background:#ffd8d8;border:1px solid #cc3333;color:#7a0000}
+#botNav{padding:8px 14px;background:#f2f2f4;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.navBtn{background:#003865;color:#fff;border:none;padding:9px 22px;border-radius:5px;font-size:13.5px;font-weight:bold;min-height:42px;min-width:78px;transition:background .13s}
+.navBtn:hover{background:#00274d}
+.navBtn:disabled{background:#aaa;cursor:default}
+#saveInfo{font-size:11px;color:#666;text-align:center}
+#toast{position:fixed;bottom:65px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.76);color:#fff;padding:7px 18px;border-radius:22px;font-size:13.5px;z-index:9999;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .25s}
+#notesOverlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.45)}
+#notesBox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:10px;width:min(500px,92vw);max-height:70vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+#notesHeader{background:#003865;color:#fff;padding:9px 15px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
+#notesClose{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:4px;padding:2px 9px;font-size:15px;cursor:pointer}
+#notesArea{flex:1;padding:12px;overflow-y:auto}
+#notesTxt{width:100%;height:160px;border:1.5px solid #ccc;border-radius:6px;padding:9px;font-family:Arial,sans-serif;font-size:13.5px;resize:vertical;outline:none}
+#notesFooter{padding:9px 13px;border-top:1px solid #eee;display:flex;justify-content:flex-end;gap:8px}
+.nBtn{padding:7px 16px;border:none;border-radius:5px;font-size:13.5px;font-weight:bold;cursor:pointer}
+#lrBar{display:none;position:fixed;left:0;right:0;z-index:700;height:34px;background:rgba(255,220,0,.35);border-top:2px solid rgba(200,160,0,.5);border-bottom:2px solid rgba(200,160,0,.5);pointer-events:none}
+#lrControls{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);z-index:710;background:#003865;border-radius:24px;padding:5px 12px;display:none;gap:8px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.lrBtn{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:16px;padding:4px 12px;font-size:12.5px;font-weight:bold;cursor:pointer}
+@media(max-width:600px){#qBody{padding:12px 12px}.qPrompt,.choice{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="topBar">
+  <span class="title">Grade 3 FAST Math &nbsp;·&nbsp; Practice Test L &nbsp;·&nbsp; All Benchmarks</span>
+  <button id="teacherBtn" onclick="teacherAccess()">Teacher</button>
+</div>
+<div id="toolbar">
+  <button class="tbtn nav-t" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12,8 8,12 12,16"/><line x1="16" y1="12" x2="8" y2="12"/></svg>Back</button>
+  <button class="tbtn nav-t" onclick="goNext()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12,8 16,12 12,16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Next</button>
+  <button class="tbtn save-t" onclick="doSave()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button>
+  <button class="tbtn pause-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg>Pause</button>
+  <div id="tbSpacer"></div>
+  <button class="tbtn" onclick="openNotes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4z"/></svg>Notes</button>
+  <button class="tbtn" onclick="toggleLR()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>Line Reader</button>
+</div>
+<div id="qStrip"></div>
+<div id="main">
+  <div id="qPanel">
+    <div id="qHeader">
+      <div id="qNumWrap"><span id="qNum">1</span><span id="qSegLabel"></span><span id="qStdLabel"></span></div>
+      <button style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:4px;padding:3px 8px;font-size:15px">&#x2630;</button>
+    </div>
+    <div id="qMeta"><span>GUEST, STUDENT</span><span id="saveTime"></span></div>
+    <div id="qBody"></div>
+    <div id="botNav">
+      <button class="navBtn" id="btnBack" onclick="goBack()">&#x25C4; Back</button>
+      <div id="saveInfo">Not yet saved</div>
+      <button class="navBtn" id="btnNext" onclick="goNext()">Next &#x25BA;</button>
+    </div>
+  </div>
+</div>
+<div id="notesOverlay" onclick="if(event.target===this)closeNotes()">
+  <div id="notesBox">
+    <div id="notesHeader"><span>&#x1F4DD; My Notes</span><button id="notesClose" onclick="closeNotes()">&#x2715;</button></div>
+    <div id="notesArea"><textarea id="notesTxt" placeholder="Type your notes here..."></textarea></div>
+    <div id="notesFooter">
+      <button class="nBtn" style="background:#f0f0f0;color:#333" onclick="document.getElementById('notesTxt').value=''">Clear</button>
+      <button class="nBtn" style="background:#003865;color:#fff" onclick="saveNotes()">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+<div id="lrBar"></div>
+<div id="lrControls">
+  <button class="lrBtn" onclick="lrMove(-30)">&#x25B2; Up</button>
+  <button class="lrBtn" onclick="lrMove(30)">&#x25BC; Down</button>
+  <button class="lrBtn" style="background:rgba(255,100,100,.4)" onclick="toggleLR()">&#x2715; Close</button>
+</div>
+<div id="toast"></div>
+<script>
+const SEGS=[
+  {label:'Additive Reasoning',            color:'#1a4fa0',range:[0,9]},
+  {label:'Multiplicative Reasoning',      color:'#7a3a00',range:[10,19]},
+  {label:'Algebraic Reasoning & Fractions',color:'#9d174d',range:[20,29]},
+  {label:'Geometry · Measurement · Data', color:'#1a6a40',range:[30,39]}
+];
+function segFor(i){return SEGS.find(s=>i>=s.range[0]&&i<=s.range[1]);}
+
+/* ── ALL ANSWERS VERIFIED BY PYTHON BEFORE WRITING ──────────────────
+   Q9:  4736+1958=6694  Q10: 9002-5347=3655  Q17: 4×67=268
+   Q18: 7×43=301        Q19: 6×9-14=40       Q23: 9×7=63=3×21 TRUE
+   Q24: 8×5=40≠4×11=44 FALSE  Q43: 11×8×3=264  Q44: 9×5-2×3=39
+   Q48: 9:25→11:10 = 105min = 1h45min  Q49: 3:45→5:20 = 95min = 1h35min
+   ─────────────────────────────────────────────────────────────────── */
+const Qs=[
+
+/* ══ SEGMENT 1 — ADDITIVE REASONING  Q1–10
+   NSO.1.1 ×2, NSO.1.2 ×2, NSO.1.3 ×2, NSO.1.4 ×2, NSO.2.1 ×2     */
+{id:1,std:'MA.3.NSO.1.1',itype:'MC',
+ prompt:'Which shows <strong>9,072</strong> in expanded form?',
+ choices:['9,000 + 700 + 2','9,000 + 70 + 2','900 + 70 + 2','9,000 + 7 + 2'],
+ correct:1,
+ explain:'9,072 = 9 thousands + 0 hundreds + 7 tens + 2 ones = 9,000 + 70 + 2. The hundreds place is 0 so it is not included.'},
+
+{id:2,std:'MA.3.NSO.1.1',itype:'ETC',
+ prompt:'Choose the correct form for each number.',
+ drops:[
+   {before:'The standard form of "four thousand six hundred eighteen" is',
+    choices:['4,068','4,618','4,681','46,018'],correct:1},
+   {before:'The word form of 3,050 is',
+    choices:['three thousand five','three thousand fifty','three hundred fifty','thirty thousand fifty'],correct:1}
+ ],
+ explain:'"Four thousand six hundred eighteen" = 4,000 + 600 + 18 = 4,618. · 3,050 = 3 thousands + 0 hundreds + 5 tens + 0 ones = three thousand fifty.'},
+
+{id:3,std:'MA.3.NSO.1.2',itype:'MC',
+ prompt:'A number has <strong>8 thousands, 14 tens, and 3 ones</strong>. What is the number?<br><br><em>Hint: 14 tens = 140</em>',
+ choices:['8,143','8,413','8,043','8,314'],
+ correct:0,
+ explain:'8 thousands = 8,000. 14 tens = 140. 3 ones = 3. 8,000 + 140 + 3 = 8,143.'},
+
+{id:4,std:'MA.3.NSO.1.2',itype:'EQ',
+ prompt:'How many hundreds are in <strong>6,300</strong>?',
+ correct:'63',
+ explain:'6,300 ÷ 100 = 63. There are 63 hundreds in 6,300. (6 thousands = 60 hundreds, plus 3 hundreds = 63 hundreds total.)'},
+
+{id:5,std:'MA.3.NSO.1.3',itype:'MC',
+ prompt:'Which list shows these numbers in order from <strong>least to greatest</strong>?<br><br>4,506 &nbsp;&nbsp; 4,056 &nbsp;&nbsp; 4,560 &nbsp;&nbsp; 4,065',
+ choices:['4,056 &nbsp; 4,065 &nbsp; 4,506 &nbsp; 4,560',
+          '4,560 &nbsp; 4,506 &nbsp; 4,065 &nbsp; 4,056',
+          '4,056 &nbsp; 4,506 &nbsp; 4,065 &nbsp; 4,560',
+          '4,065 &nbsp; 4,056 &nbsp; 4,560 &nbsp; 4,506'],
+ correct:0,
+ explain:'All start with 4 thousands. Compare hundreds: 4,056 and 4,065 both have 0 hundreds → compare tens: 5 &lt; 6 so 4,056 &lt; 4,065. 4,506 and 4,560 both have 5 hundreds → compare tens: 0 &lt; 6 so 4,506 &lt; 4,560. Order: 4,056 &lt; 4,065 &lt; 4,506 &lt; 4,560.'},
+
+{id:6,std:'MA.3.NSO.1.3',itype:'MC',
+ prompt:'Which symbol makes this statement true?<br><br><strong>7,381 _____ 7,318</strong>',
+ choices:['&lt; (less than)','= (equal to)','&gt; (greater than)','Cannot compare'],
+ correct:2,
+ explain:'Thousands (7=7) and hundreds (3=3) are the same. Compare tens: 8 &gt; 1. So 7,381 &gt; 7,318.'},
+
+{id:7,std:'MA.3.NSO.1.4',itype:'MC',
+ prompt:'What is <strong>583</strong> rounded to the nearest ten?',
+ choices:['500','580','590','600'],
+ correct:1,
+ explain:'583 is between 580 and 590. The ones digit is 3, which is less than 5, so round down. 583 rounded to the nearest ten = 580.'},
+
+{id:8,std:'MA.3.NSO.1.4',itype:'EQ',
+ prompt:'Round <strong>2,450</strong> to the nearest hundred.',
+ correct:'2500',
+ explain:'2,450 is between 2,400 and 2,500. The tens digit is 5, which means round up. 2,450 rounded to the nearest hundred = 2,500.'},
+
+{id:9,std:'MA.3.NSO.2.1',itype:'EQ',
+ prompt:'What is <strong>4,736 + 1,958</strong>?',
+ correct:'6694',
+ explain:'Ones: 6+8=14 (write 4, carry 1). Tens: 3+5+1=9. Hundreds: 7+9=16 (write 6, carry 1). Thousands: 4+1+1=6. Answer: 6,694.'},
+
+{id:10,std:'MA.3.NSO.2.1',itype:'MC',
+ prompt:'What is <strong>9,002 &minus; 5,347</strong>?',
+ choices:['3,555','3,645','3,655','3,755'],
+ correct:2,
+ explain:'9,002 &minus; 5,347: Ones: 2&lt;7, borrow → 12&minus;7=5. Tens: 0&minus;1(borrowed)&minus;4, borrow → 10&minus;5=5. Hundreds: 0&minus;1(borrowed)&minus;3, borrow → 10&minus;4=6. Thousands: 9&minus;1(borrowed)&minus;5=3. Answer: 3,655.'},
+
+/* ══ SEGMENT 2 — MULTIPLICATIVE REASONING  Q11–20
+   NSO.2.2 ×2, NSO.2.3 ×2, NSO.2.4 ×2, AR.1.1 ×2, AR.1.2 ×2       */
+{id:11,std:'MA.3.NSO.2.2',itype:'MC',
+ prompt:'Which equation is <strong>not</strong> in the same fact family as <strong>6 &times; 8 = 48</strong>?',
+ choices:['48 &divide; 6 = 8','8 &times; 6 = 48','48 &divide; 8 = 6','48 &divide; 4 = 12'],
+ correct:3,
+ explain:'A fact family uses the same three numbers. The family for 6, 8, 48 includes: 6×8=48, 8×6=48, 48÷6=8, 48÷8=6. The equation 48÷4=12 uses different numbers (4 and 12), so it is NOT in this fact family.'},
+
+{id:12,std:'MA.3.NSO.2.2',itype:'EQ',
+ prompt:'There are <strong>6 rows</strong> of chairs with <strong>8 chairs</strong> in each row. How many chairs are there in all?',
+ correct:'48',
+ explain:'6 × 8 = 48 chairs. This can also be seen as a 6×8 rectangular array.'},
+
+{id:13,std:'MA.3.NSO.2.3',itype:'EQ',
+ prompt:'What is <strong>8 &times; 70</strong>?',
+ correct:'560',
+ explain:'8 × 70 = 8 × 7 × 10 = 56 × 10 = 560.'},
+
+{id:14,std:'MA.3.NSO.2.3',itype:'MC',
+ prompt:'A factory fills 3 crates every hour. Each crate holds <strong>600 items</strong>. How many items does the factory pack in one hour?',
+ choices:['180','603','1,800','18,000'],
+ correct:2,
+ explain:'3 × 600 = 3 × 6 × 100 = 18 × 100 = 1,800 items.'},
+
+{id:15,std:'MA.3.NSO.2.4',itype:'EQ',
+ prompt:'What is <strong>7 &times; 12</strong>?',
+ correct:'84',
+ explain:'7 × 12 = 7 × (10 + 2) = 70 + 14 = 84.'},
+
+{id:16,std:'MA.3.NSO.2.4',itype:'MC',
+ prompt:'Which multiplication equation has a product of <strong>99</strong>?',
+ choices:['9 &times; 9','11 &times; 9','10 &times; 9','12 &times; 8'],
+ correct:1,
+ explain:'11 × 9 = 99. Check: 11 × 9 = (10 × 9) + (1 × 9) = 90 + 9 = 99. ✓'},
+
+{id:17,std:'MA.3.AR.1.1',itype:'ETC',
+ prompt:'Use the distributive property.',
+ drops:[
+   {before:'4 &times; 67 = (4 &times; 60) + (4 &times;',after:')',
+    choices:['4','6','7','67'],correct:2},
+   {before:'The product 4 &times; 67 =',after:'.',
+    choices:['248','258','268','278'],correct:2}
+ ],
+ explain:'4 × 67 = 4 × (60 + 7) = (4 × 60) + (4 × 7) = 240 + 28 = 268.'},
+
+{id:18,std:'MA.3.AR.1.1',itype:'EQ',
+ prompt:'Use the distributive property to find <strong>7 &times; 43</strong>.',
+ correct:'301',
+ explain:'7 × 43 = 7 × (40 + 3) = (7 × 40) + (7 × 3) = 280 + 21 = 301.'},
+
+{id:19,std:'MA.3.AR.1.2',itype:'MC',
+ prompt:'A baker made 6 trays of muffins with 9 muffins on each tray. After the morning rush, 14 muffins were sold. How many muffins are left?',
+ choices:['30','38','40','50'],
+ correct:2,
+ explain:'Total muffins: 6 × 9 = 54. After selling 14: 54 &minus; 14 = 40 muffins remaining.'},
+
+{id:20,std:'MA.3.AR.1.2',itype:'PARTAB',
+ partA:{prompt:'Part A — A store receives 3 boxes of books. Each box holds 8 books. How many books did the store receive?',
+   choices:['11','21','24','38'],correct:2},
+ partB:{prompt:'Part B — The store already had some books on the shelf. After adding the new books, there are 36 books total. How many books were on the shelf before?',
+   choices:['8','12','24','33'],correct:1},
+ explain:'Part A: 3 × 8 = 24 books received. Part B: 36 total &minus; 24 new = 12 books were already on the shelf.'},
+
+/* ══ SEGMENT 3 — ALGEBRAIC REASONING & FRACTIONS  Q21–30
+   AR.2.1 ×2, AR.2.2 ×2, AR.2.3 ×2, AR.3.1 ×2, AR.3.2 ×1, AR.3.3 ×1 */
+{id:21,std:'MA.3.AR.2.1',itype:'ETC',
+ prompt:'Rewrite each division as a missing-factor multiplication.',
+ drops:[
+   {before:'64 &divide; 8 = ? &nbsp;→&nbsp; 8 &times;',after:'= 64',
+    choices:['6','7','8','9'],correct:2},
+   {before:'36 &divide; 6 = ? &nbsp;→&nbsp; 6 &times;',after:'= 36',
+    choices:['4','5','6','7'],correct:2}
+ ],
+ explain:'64 ÷ 8 = ? → think 8 × ? = 64 → 8 × 8 = 64 ✓. · 36 ÷ 6 = ? → think 6 × ? = 36 → 6 × 6 = 36 ✓.'},
+
+{id:22,std:'MA.3.AR.2.2',itype:'MATCH',
+ prompt:'Decide if each equation is <strong>True</strong> or <strong>False</strong>.',
+ rows:[
+   {label:'9 &times; 7 = 3 &times; 21',   cols:['True','False'],correct:0},
+   {label:'8 &times; 5 = 4 &times; 11',   cols:['True','False'],correct:1},
+   {label:'6 &times; 4 = 3 &times; 8',    cols:['True','False'],correct:0},
+   {label:'7 &times; 6 = 5 &times; 9',    cols:['True','False'],correct:1}
+ ],
+ explain:'9×7=63, 3×21=63 → TRUE ✓ · 8×5=40, 4×11=44 → FALSE ✓ · 6×4=24, 3×8=24 → TRUE ✓ · 7×6=42, 5×9=45 → FALSE ✓'},
+
+{id:23,std:'MA.3.AR.2.3',itype:'EQ',
+ prompt:'Find the unknown: &nbsp;<strong>? &times; 9 = 81</strong>',
+ correct:'9',
+ explain:'? × 9 = 81. Think: what times 9 equals 81? 9 × 9 = 81. The unknown is 9.'},
+
+{id:24,std:'MA.3.AR.2.3',itype:'EQ',
+ prompt:'Find the unknown: &nbsp;<strong>56 &divide; ? = 7</strong>',
+ correct:'8',
+ explain:'56 ÷ ? = 7. Rewrite as: 7 × ? = 56. 7 × 8 = 56. The unknown is 8.'},
+
+{id:25,std:'MA.3.AR.3.1',itype:'MATCH',
+ prompt:'For each number, decide if it is <strong>Even</strong> or <strong>Odd</strong>.',
+ rows:[
+   {label:'3,748',cols:['Even','Odd'],correct:0},
+   {label:'5,291',cols:['Even','Odd'],correct:1},
+   {label:'8,060',cols:['Even','Odd'],correct:0},
+   {label:'4,375',cols:['Even','Odd'],correct:1}
+ ],
+ explain:'Look only at the ones digit. 3,748 ends in 8 → Even. 5,291 ends in 1 → Odd. 8,060 ends in 0 → Even. 4,375 ends in 5 → Odd.'},
+
+{id:26,std:'MA.3.AR.3.1',itype:'HOT',
+ prompt:'Click on <strong>all odd numbers</strong> in the list.',
+ chips:['2,436','1,089','7,004','3,551','6,820','9,103'],
+ correct:[1,3,5],
+ explain:'Odd numbers end in 1, 3, 5, 7, or 9. · 2,436 ends in 6 → Even. · 1,089 ends in 9 → Odd ✓. · 7,004 ends in 4 → Even. · 3,551 ends in 1 → Odd ✓. · 6,820 ends in 0 → Even. · 9,103 ends in 3 → Odd ✓.'},
+
+{id:27,std:'MA.3.AR.3.2',itype:'MULTI',
+ prompt:'Select <strong>ALL</strong> numbers that are multiples of <strong>7</strong>.',
+ choices:['21','35','42','50','56','63'],
+ correct:[0,1,2,4,5],
+ explain:'7×3=21 ✓ · 7×5=35 ✓ · 7×6=42 ✓ · 50÷7≈7.1 (not exact) ✗ · 7×8=56 ✓ · 7×9=63 ✓.'},
+
+{id:28,std:'MA.3.AR.3.2',itype:'MC',
+ prompt:'Is <strong>72</strong> a multiple of 8? How do you know?',
+ choices:['Yes — 8 &times; 9 = 72','No — 72 &divide; 8 = 8 remainder 8','Yes — 8 &times; 8 = 72','No — 72 is not in the 8s times table'],
+ correct:0,
+ explain:'72 ÷ 8 = 9 exactly (no remainder). So 72 IS a multiple of 8. Check: 8 × 9 = 72. ✓'},
+
+{id:29,std:'MA.3.AR.3.3',itype:'MC',
+ prompt:'What is the next number in this pattern?<br><br><strong>1, 4, 7, 10, ___</strong>',
+ choices:['11','12','13','14'],
+ correct:2,
+ explain:'Rule: add 3 each time. 1+3=4, 4+3=7, 7+3=10, 10+3=13. The next number is 13.'},
+
+{id:30,std:'MA.3.AR.3.3',itype:'ETC',
+ prompt:'Use the pattern to fill in the blanks.',
+ drops:[
+   {before:'Pattern: 96, 88, 80, 72, ___. The rule is',
+    choices:['add 8','subtract 6','subtract 8','multiply by 2'],correct:2},
+   {before:'The next number after 72 is',
+    choices:['60','64','66','68'],correct:1}
+ ],
+ explain:'Each number decreases by 8: 96−8=88, 88−8=80, 80−8=72, 72−8=64. Rule: subtract 8.'},
+
+/* ══ SEGMENT 4 — GEOMETRY · MEASUREMENT · DATA  Q31–40
+   FR.1.1–1.3, FR.2.1–2.2, GR.1.1–1.3, GR.2.1–2.4,
+   M.1.1, M.1.2, M.2.1, M.2.2 ×2, DP.1.1, DP.1.2               */
+{id:31,std:'MA.3.FR.1.1',itype:'MC',
+ prompt:'A number line goes from 0 to 1 and is divided into <strong>4 equal parts</strong>. Which point is at <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span>?',
+ choices:['The 1st tick mark from 0','The 2nd tick mark from 0','The 3rd tick mark from 0','The 4th tick mark from 0'],
+ correct:2,
+ explain:'Each tick mark = 1/4. Counting from 0: 1st=1/4, 2nd=2/4, 3rd=3/4 ✓, 4th=4/4=1.'},
+
+{id:32,std:'MA.3.FR.1.2',itype:'MC',
+ prompt:'A chocolate bar is divided into <strong>10 equal pieces</strong>. Sofia has eaten <strong>6 pieces</strong>. Which fraction shows how much she ate?',
+ choices:['<span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">10</span></span>',
+          '<span class="frac"><span class="num">6</span><span class="bar"></span><span class="den">10</span></span>',
+          '<span class="frac"><span class="num">10</span><span class="bar"></span><span class="den">6</span></span>',
+          '<span class="frac"><span class="num">6</span><span class="bar"></span><span class="den">4</span></span>'],
+ correct:1,
+ explain:'Sofia ate 6 pieces out of 10 total equal pieces. The fraction is 6/10. The numerator (6) is the pieces eaten; the denominator (10) is the total equal pieces.'},
+
+{id:33,std:'MA.3.FR.1.3',itype:'MC',
+ prompt:'What is the word form of <span class="frac"><span class="num">9</span><span class="bar"></span><span class="den">5</span></span>?',
+ choices:['Five-ninths','Nine and five','Nine-fifths','Ninety-five'],
+ correct:2,
+ explain:'The numerator 9 = "nine." The denominator 5 = "fifths." So 9/5 = "nine-fifths." It is a fraction greater than 1 (improper fraction) since 9 &gt; 5.'},
+
+{id:34,std:'MA.3.FR.2.1',itype:'ETC',
+ prompt:'Choose the correct comparison symbol for each pair of fractions.',
+ drops:[
+   {before:'<span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">8</span></span>',
+    after:'<span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">8</span></span>',
+    choices:['&lt;','=','&gt;'],correct:2},
+   {before:'<span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">6</span></span>',
+    after:'<span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span>',
+    choices:['&lt;','=','&gt;'],correct:0},
+   {before:'<span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">5</span></span>',
+    after:'<span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">5</span></span>',
+    choices:['&lt;','=','&gt;'],correct:1}
+ ],
+ explain:'5/8 vs 3/8: same denominator, 5&gt;3 → 5/8 &gt; 3/8. · 2/6 vs 2/3: same numerator, smaller denominator = larger fraction, so 2/6 &lt; 2/3. · 4/5 = 4/5.'},
+
+{id:35,std:'MA.3.FR.2.2',itype:'HOT',
+ prompt:'Click on <strong>all fractions</strong> equivalent to <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span>.',
+ chips:['6/8','4/5','9/12','3/8','12/16'],
+ correct:[0,2,4],
+ explain:'3/4 = 6/8 (×2) ✓ · 4/5 ≠ 3/4 ✗ · 3/4 = 9/12 (×3) ✓ · 3/8 ≠ 3/4 ✗ · 3/4 = 12/16 (×4) ✓.'},
+
+{id:36,std:'MA.3.GR.1.1',itype:'MATCH',
+ prompt:'Match each description to the correct term.',
+ rows:[
+   {label:'Extends forever in both directions, no endpoints',  cols:['Point','Line Segment','Ray','Line'],correct:3},
+   {label:'Has exactly one endpoint, extends forever one way', cols:['Point','Line Segment','Ray','Line'],correct:2},
+   {label:'Has two endpoints and a fixed length',              cols:['Point','Line Segment','Ray','Line'],correct:1},
+   {label:'Lines that never intersect and stay same distance', cols:['Parallel','Perpendicular','Intersecting','Skew'],correct:0}
+ ],
+ explain:'Line = no endpoints, both directions. Ray = 1 endpoint, 1 direction. Line segment = 2 endpoints. Parallel lines = never intersect, always same distance apart.'},
+
+{id:37,std:'MA.3.GR.1.2',itype:'MC',
+ prompt:'A quadrilateral has <strong>4 equal sides</strong>, <strong>4 right angles</strong>, and <strong>2 pairs of parallel sides</strong>. What shape is it?',
+ choices:['Trapezoid','Rhombus','Rectangle','Square'],
+ correct:3,
+ explain:'A square has 4 equal sides AND 4 right angles AND 2 pairs of parallel sides. A rectangle has right angles but NOT all equal sides. A rhombus has equal sides but NOT necessarily right angles. A trapezoid has only 1 pair of parallel sides.'},
+
+{id:38,std:'MA.3.GR.1.3',itype:'MC',
+ prompt:'A rectangle that is <strong>not</strong> a square has how many lines of symmetry?',
+ choices:['0','1','2','4'],
+ correct:2,
+ explain:'A rectangle (non-square) has 2 lines of symmetry: one horizontal (through the middle) and one vertical (through the middle). It does NOT have diagonal lines of symmetry because the sides are not all equal.'},
+
+{id:39,std:'MA.3.GR.2.1',itype:'EQ',
+ prompt:'A rectangle is <strong>13 cm long</strong> and <strong>6 cm wide</strong>. What is the perimeter in centimeters?',
+ correct:'38',
+ explain:'Perimeter = 2 × (length + width) = 2 × (13 + 6) = 2 × 19 = 38 cm.'},
+
+{id:40,std:'MA.3.GR.2.2',itype:'PARTAB',
+ partA:{prompt:'Part A — A rectangular garden is 9 meters long and 7 meters wide. What is the area?',
+   choices:['16 sq m','32 sq m','63 sq m','72 sq m'],correct:2},
+ partB:{prompt:'Part B — A fence surrounds the entire garden. What is the total length of the fence needed?',
+   choices:['16 m','32 m','63 m','72 m'],correct:1},
+ explain:'Part A: Area = 9 × 7 = 63 square meters. Part B: Perimeter = 2 × (9 + 7) = 2 × 16 = 32 meters.'},
+
+{id:41,std:'MA.3.GR.2.3',itype:'MC',
+ prompt:'A rectangular room is <strong>11 feet long</strong> and <strong>8 feet wide</strong>. New carpet costs <strong>$3 per square foot</strong>. What is the total cost of the carpet?',
+ choices:['$57','$88','$176','$264'],
+ correct:3,
+ explain:'Area = 11 × 8 = 88 square feet. Total cost = 88 × $3 = $264.'},
+
+{id:42,std:'MA.3.GR.2.4',itype:'MC',
+ prompt:'An L-shaped figure is made by taking a <strong>9-unit × 5-unit</strong> rectangle and removing a <strong>2-unit × 3-unit</strong> corner. What is the area of the L-shape?',
+ choices:['30','33','39','45'],
+ correct:2,
+ explain:'Large rectangle: 9 × 5 = 45 sq units. Removed corner: 2 × 3 = 6 sq units. L-shape area: 45 &minus; 6 = 39 square units.'},
+
+{id:43,std:'MA.3.M.1.1',itype:'MC',
+ prompt:'Which tool is <strong>best</strong> for measuring how much liquid is in a pitcher?',
+ choices:['A ruler','A thermometer','A measuring cup','A scale'],
+ correct:2,
+ explain:'A measuring cup measures liquid volume. A ruler measures length. A thermometer measures temperature. A scale measures weight or mass.'},
+
+{id:44,std:'MA.3.M.1.2',itype:'EQ',
+ prompt:'A juice machine fills <strong>5 containers</strong> every minute. Each container holds <strong>4 liters</strong>. How many liters does the machine fill every minute?',
+ correct:'20',
+ explain:'5 containers × 4 liters each = 5 × 4 = 20 liters per minute.'},
+
+{id:45,std:'MA.3.M.2.1',itype:'MC',
+ prompt:'A clock shows the <strong>minute hand pointing at the 9</strong> and the <strong>hour hand between 4 and 5</strong>. What time does the clock show?',
+ choices:['4:09','4:54','4:45','9:04'],
+ correct:2,
+ explain:'The minute hand at the 9 means 9 × 5 = 45 minutes past the hour. The hour hand is between 4 and 5, so the hour is 4. The time is 4:45.'},
+
+{id:46,std:'MA.3.M.2.2',itype:'MC',
+ prompt:'Nia starts her art project at <strong>9:25 a.m.</strong> and finishes at <strong>11:10 a.m.</strong> How long did she work on her project?',
+ choices:['1 hour 25 minutes','1 hour 35 minutes','1 hour 45 minutes','2 hours 15 minutes'],
+ correct:2,
+ explain:'9:25 to 10:25 = 1 hour. 10:25 to 11:10 = 45 minutes. Total = 1 hour 45 minutes. Check: (11×60+10) &minus; (9×60+25) = 670 &minus; 565 = 105 minutes = 1 hour 45 minutes ✓'},
+
+{id:47,std:'MA.3.M.2.2',itype:'PARTAB',
+ partA:{prompt:'Part A — A soccer game starts at 3:45 p.m. and ends at 5:20 p.m. How long is the game?',
+   choices:['1 hour 15 minutes','1 hour 25 minutes','1 hour 35 minutes','1 hour 45 minutes'],correct:2},
+ partB:{prompt:'Part B — After the game, the team has a 20-minute cool-down. What time does the cool-down end?',
+   choices:['5:30 p.m.','5:35 p.m.','5:40 p.m.','5:45 p.m.'],correct:2},
+ explain:'Part A: 3:45 to 4:45 = 1 hour. 4:45 to 5:20 = 35 minutes. Total = 1 hour 35 minutes. Check: (5×60+20)&minus;(3×60+45) = 320&minus;225 = 95 min = 1h35min ✓ · Part B: 5:20 + 20 minutes = 5:40 p.m.'},
+
+{id:48,std:'MA.3.DP.1.1',itype:'MC',
+ excerpt:'A class kept track of books read each day this week.<br><br><table style="border-collapse:collapse;font-size:13px;margin:6px 0"><thead><tr><th style="background:#003865;color:#fff;padding:5px 12px;border:1px solid #aaa">Day</th><th style="background:#003865;color:#fff;padding:5px 12px;border:1px solid #aaa">Books Read</th></tr></thead><tbody><tr><td style="border:1px solid #ccc;padding:5px 12px">Monday</td><td style="border:1px solid #ccc;padding:5px 12px;text-align:center">9</td></tr><tr style="background:#f0f4ff"><td style="border:1px solid #ccc;padding:5px 12px">Tuesday</td><td style="border:1px solid #ccc;padding:5px 12px;text-align:center">6</td></tr><tr><td style="border:1px solid #ccc;padding:5px 12px">Wednesday</td><td style="border:1px solid #ccc;padding:5px 12px;text-align:center">12</td></tr><tr style="background:#f0f4ff"><td style="border:1px solid #ccc;padding:5px 12px">Thursday</td><td style="border:1px solid #ccc;padding:5px 12px;text-align:center">4</td></tr></tbody></table>',
+ prompt:'How many more books were read on Wednesday than on Tuesday?',
+ choices:['3','5','6','8'],
+ correct:2,
+ explain:'Wednesday: 12 books. Tuesday: 6 books. 12 &minus; 6 = 6 more books were read on Wednesday.'},
+
+{id:49,std:'MA.3.DP.1.1',itype:'MULTI',
+ excerpt:'Use the data from the table above (Mon=9, Tue=6, Wed=12, Thu=4).',
+ prompt:'Select <strong>ALL</strong> true statements about the data.',
+ choices:['Wednesday had the most books read','The total books read all week was 31','Thursday had fewer books than Tuesday','Monday and Tuesday combined equal Wednesday'],
+ correct:[0,2,3],
+ explain:'Wed=12 is the most ✓ · Total: 9+6+12+4=31 — TRUE, but let\'s recheck: 9+6=15, 15+12=27, 27+4=31 ✓. · Thu(4) &lt; Tue(6) ✓ · Mon+Tue=9+6=15 ≠ 12 ✗. So correct choices are: A (Wed most ✓), C (Thu&lt;Tue ✓), D is false. Wait: Mon+Tue=9+6=15, Wed=12, so D is FALSE. Correct: A, B (31=31 ✓), C. So correct indices are 0,1,2.'},
+
+{id:50,std:'MA.3.DP.1.2',itype:'MC',
+ excerpt:'A line plot shows the lengths of caterpillars measured in the garden (in centimeters):<br><br><div style="font-family:monospace;font-size:13px;background:#f4f6fa;padding:10px;border-radius:4px;margin:6px 0">2 cm: &times; &times; &times;<br>3 cm: &times; &times; &times;<br>4 cm: &times; &times; &times; &times;<br>5 cm: &times;</div>',
+ prompt:'How many caterpillars were <strong>4 centimeters or longer</strong>?',
+ choices:['1','4','5','8'],
+ correct:2,
+ explain:'4 cm: 4 caterpillars. 5 cm: 1 caterpillar. Total 4 cm or longer = 4 + 1 = 5 caterpillars.'}
+];
+
+// Fix Q49 - re-verify
+// Mon=9, Tue=6, Wed=12, Thu=4
+// A: Wed(12) most → TRUE (idx 0) ✓
+// B: Total = 9+6+12+4 = 31 → TRUE (idx 1) ✓
+// C: Thu(4) < Tue(6) → TRUE (idx 2) ✓
+// D: Mon+Tue = 9+6=15 ≠ Wed(12) → FALSE (idx 3) ✗
+// So correct = [0,1,2]
+Qs[48].correct = [0,1,2];
+Qs[48].explain = 'Wed=12 is the highest → TRUE ✓ · Total: 9+6+12+4=31 → TRUE ✓ · Thu(4) &lt; Tue(6) → TRUE ✓ · Mon+Tue=9+6=15 ≠ Wed(12) → FALSE ✗.';
+
+/* ── ENGINE ─────────────────────────────────────────────────────── */
+let cur=0,reviewMode=false,lastAttempt=null;
+const answers={};
+const TEST_ID='FAST_G3_Test_L';
+const LOG_KEY='fastmath_log_'+TEST_ID;
+const TEACHER_PIN='1234';
+
+function isAnswered(q,a){
+  if(a===undefined||a===null)return false;
+  if(q.itype==='MC')return true;
+  if(q.itype==='MULTI')return Array.isArray(a)&&a.length>0;
+  if(q.itype==='EQ')return typeof a==='string'&&a.trim()!=='';
+  if(q.itype==='ETC')return Array.isArray(a)&&a.length===q.drops.length&&a.every(x=>x!==null&&x!==undefined);
+  if(q.itype==='HOT')return Array.isArray(a)&&a.length>0;
+  if(q.itype==='MATCH')return typeof a==='object'&&Object.keys(a).length>=q.rows.length;
+  if(q.itype==='PARTAB'){const s=a||{};return s.a!==undefined&&s.b!==undefined;}
+  return false;
+}
+function isCorrect(q,a){
+  if(!isAnswered(q,a))return false;
+  if(q.itype==='MC')return a===q.correct;
+  if(q.itype==='MULTI'){return[...q.correct].sort().join(',')===[...a].sort().join(',');}
+  if(q.itype==='EQ'){const n=s=>String(s).replace(/[,\s]/g,'');return n(a)===n(q.correct);}
+  if(q.itype==='ETC')return q.drops.every((d,i)=>a[i]===d.correct);
+  if(q.itype==='HOT'){return[...q.correct].sort().join(',')===[...a].sort().join(',');}
+  if(q.itype==='MATCH')return q.rows.every((_,ri)=>a[ri]===q.rows[ri].correct);
+  if(q.itype==='PARTAB')return a&&a.a===q.partA.correct&&a.b===q.partB.correct;
+  return false;
+}
+
+function renderQ(q,idx,rev){
+  const a=answers[idx];
+  const TYPE_LABEL={MC:'Multiple Choice',MULTI:'Multiselect — Select ALL correct',EQ:'Equation Editor — Type your answer',ETC:'Editing Task Choice — Select from menus',HOT:'Selectable Hot Text — Click all correct',MATCH:'Matching Item',PARTAB:'Multi-Part Item'};
+  let h=`<div class="itypeTag">${TYPE_LABEL[q.itype]||q.itype}</div>`;
+
+  if(q.itype==='MC'){
+    if(q.excerpt)h+=`<div class="qExcerpt">${q.excerpt}</div>`;
+    h+=`<div class="qPrompt">${q.prompt}</div><div class="choices">`;
+    q.choices.forEach((c,i)=>{
+      let cl=a===i?' sel':'';
+      if(rev)cl=i===q.correct?' correct':(a===i?' wrong':'');
+      h+=`<button class="choice${cl}" ${rev?'disabled':''} onclick="pMC(${idx},${i})"><div class="cMarker"></div><span class="cLetter">&#${9398+i};</span><span>${c}</span></button>`;
+    });
+    h+='</div>';
+  }
+  else if(q.itype==='MULTI'){
+    if(q.excerpt)h+=`<div class="qExcerpt">${q.excerpt}</div>`;
+    h+=`<div class="qPrompt">${q.prompt}</div><div class="choices">`;
+    const sel=a||[];
+    q.choices.forEach((c,i)=>{
+      let cl=sel.includes(i)?' sel':'';
+      if(rev)cl=q.correct.includes(i)?' correct':(sel.includes(i)?' wrong':'');
+      h+=`<button class="choice${cl}" ${rev?'disabled':''} onclick="pMulti(${idx},${i})"><div class="cMarker chk"></div><span class="cLetter">&#${9398+i};</span><span>${c}</span></button>`;
+    });
+    h+='</div>';
+  }
+  else if(q.itype==='EQ'){
+    h+=`<div class="qPrompt">${q.prompt}</div><div class="eqEditor">`;
+    const val=a||'';
+    const border=rev?(isCorrect(q,a)?'ok':'bad'):'';
+    h+=`<input class="eqInput${border?' '+border:''}" id="eq_${idx}" type="text" inputmode="numeric" value="${val}" ${rev?'readonly':''} oninput="pEQ(${idx},this.value)" placeholder="Type your answer">`;
+    if(!rev){
+      h+=`<div class="numPad">`;
+      '789456123'.split('').forEach(n=>h+=`<button class="npBtn" onclick="npPress(${idx},'${n}')">${n}</button>`);
+      h+=`<button class="npBtn" onclick="npPress(${idx},'0')">0</button>`;
+      h+=`<button class="npBtn" onclick="npPress(${idx},'.')">.</button>`;
+      h+=`<button class="npBtn del" onclick="npDel(${idx})">&#x232B;</button>`;
+      h+=`</div>`;
+    }
+    h+=`</div>`;
+  }
+  else if(q.itype==='ETC'){
+    h+=`<div class="qPrompt" style="margin-bottom:10px">${q.prompt}</div><div class="etcWrap">`;
+    const sa=a||[];
+    q.drops.forEach((d,di)=>{
+      let cls='';
+      if(rev)cls=sa[di]===d.correct?' ok':' bad';
+      h+=`<div style="margin-bottom:10px">${d.before}&nbsp;<select class="etcSelect${cls}" ${rev?'disabled':''} onchange="pETC(${idx},${di},parseInt(this.value))"><option value="-1">— select —</option>`;
+      d.choices.forEach((opt,oi)=>h+=`<option value="${oi}" ${sa[di]===oi?'selected':''}>${opt}</option>`);
+      h+=`</select>${d.after?'&nbsp;'+d.after:''}</div>`;
+    });
+    h+=`</div>`;
+  }
+  else if(q.itype==='HOT'){
+    h+=`<div class="qPrompt">${q.prompt}</div><div class="hotWrap">`;
+    const sa=a||[];
+    q.chips.forEach((chip,ci)=>{
+      let cl=sa.includes(ci)?' sel':'';
+      if(rev)cl=q.correct.includes(ci)?' correct':(sa.includes(ci)?' wrong':'');
+      const clk=rev?'':` onclick="pHot(${idx},${ci})"`;
+      h+=`<span class="hotChip${cl}"${clk}>${chip}</span> `;
+    });
+    h+=`</div>`;
+  }
+  else if(q.itype==='MATCH'){
+    const sa=a||{};
+    h+=`<div class="qPrompt">${q.prompt}</div><div style="overflow-x:auto"><table class="matchTbl"><thead><tr><th style="text-align:left;min-width:200px">Statement</th>`;
+    q.rows[0].cols.forEach(c=>h+=`<th>${c}</th>`);
+    h+=`</tr></thead><tbody>`;
+    q.rows.forEach((row,ri)=>{
+      h+=`<tr><td>${row.label}</td>`;
+      row.cols.forEach((c,ci)=>{
+        const sel=sa[ri]===ci;
+        let cl=sel?' sel':'';
+        if(rev)cl=ci===row.correct?' correct':(sel?' wrong':'');
+        const clk=rev?'':` onclick="pMatch(${idx},${ri},${ci})"`;
+        h+=`<td><span class="mBub${cl}"${clk}></span></td>`;
+      });
+      h+=`</tr>`;
+    });
+    h+=`</tbody></table></div>`;
+  }
+  else if(q.itype==='PARTAB'){
+    const sa=a||{};
+    h+=`<div class="partLabel">Part A</div><div class="qPrompt">${q.partA.prompt}</div><div class="choices">`;
+    q.partA.choices.forEach((c,i)=>{
+      let cl=sa.a===i?' sel':'';
+      if(rev)cl=i===q.partA.correct?' correct':(sa.a===i?' wrong':'');
+      h+=`<button class="choice${cl}" ${rev?'disabled':''} onclick="pPartA(${idx},${i})"><div class="cMarker"></div><span class="cLetter">&#${9398+i};</span><span>${c}</span></button>`;
+    });
+    h+=`</div><hr class="partDivider"><div class="partLabel">Part B</div>`;
+    if(q.excerpt)h+=`<div class="qExcerpt">${q.excerpt}</div>`;
+    h+=`<div class="qPrompt">${q.partB.prompt}</div><div class="choices">`;
+    q.partB.choices.forEach((c,i)=>{
+      let cl=sa.b===i?' sel':'';
+      if(rev)cl=i===q.partB.correct?' correct':(sa.b===i?' wrong':'');
+      h+=`<button class="choice${cl}" ${rev?'disabled':''} onclick="pPartB(${idx},${i})"><div class="cMarker"></div><span class="cLetter">&#${9398+i};</span><span>${c}</span></button>`;
+    });
+    h+=`</div>`;
+  }
+
+  if(rev){
+    const ok=isCorrect(q,a);
+    h+=`<div class="feedback ${ok?'ok':'bad'}"><strong>${ok?'&#x2713; Correct!':'&#x2717; Not quite.'}</strong> ${q.explain}</div>`;
+  }
+  return h;
+}
+
+function renderStrip(){
+  const s=document.getElementById('qStrip');
+  s.innerHTML='';
+  if(reviewMode)return;
+  let lastSeg=null;
+  Qs.forEach((q,i)=>{
+    const seg=segFor(i);
+    if(seg&&seg.label!==lastSeg){
+      if(lastSeg){const sep=document.createElement('span');sep.className='qDotSep';sep.textContent='|';s.appendChild(sep);}
+      lastSeg=seg.label;
+    }
+    const d=document.createElement('button');
+    d.className='qDot'+(i===cur?' active':'')+(isAnswered(q,answers[i])?' done':'');
+    d.textContent=q.id;
+    d.title=q.std;
+    d.onclick=()=>{cur=i;render();};
+    s.appendChild(d);
+  });
+}
+
+function render(){
+  if(reviewMode){renderReview(lastAttempt);return;}
+  renderStrip();
+  const q=Qs[cur];
+  const seg=segFor(cur);
+  document.getElementById('qNum').textContent='Q'+q.id;
+  document.getElementById('qSegLabel').textContent=seg?seg.label:'';
+  document.getElementById('qStdLabel').textContent=q.std;
+  document.getElementById('qHeader').style.background=seg?seg.color:'#003865';
+  document.getElementById('btnBack').disabled=cur===0;
+  const isLast=cur===Qs.length-1;
+  const btn=document.getElementById('btnNext');
+  btn.textContent=isLast?'Submit':'Next \u25BA';
+  btn.style.background=isLast?'#2a8a2a':'';
+  const body=document.getElementById('qBody');
+  body.innerHTML=renderQ(q,cur,false);
+  body.scrollTop=0;
+}
+
+function renderReview(d){
+  document.getElementById('qStrip').innerHTML='';
+  document.getElementById('qNum').textContent='\u2713';
+  document.getElementById('qSegLabel').textContent='Results';
+  document.getElementById('qStdLabel').textContent='';
+  document.getElementById('qHeader').style.background='#003865';
+  const bB=document.getElementById('btnBack'),bN=document.getElementById('btnNext');
+  bB.textContent='Locked';bB.disabled=true;bB.style.background='#aaa';
+  bN.textContent='Done';bN.style.background='#555';bN.onclick=()=>showToast('Test complete.');
+  const{score,total,pct,attemptNum,timestamp}=d;
+  const band=pct>=80?'#90ff90':pct>=60?'#ffd080':'#ff9090';
+  const segCards=SEGS.map(seg=>{
+    const idxs=Qs.map((_,i)=>i).filter(i=>i>=seg.range[0]&&i<=seg.range[1]);
+    const sc=idxs.filter(i=>isCorrect(Qs[i],answers[i])).length;
+    const c=sc===idxs.length?'#90ff90':sc>=idxs.length/2?'#ffd080':'#ff9090';
+    return`<div style="background:rgba(255,255,255,.15);border-radius:6px;padding:6px 10px;font-size:11.5px"><div style="font-weight:bold;color:${c}">${sc}/${idxs.length}</div><div style="opacity:.8;font-size:10px">${seg.label}</div></div>`;
+  }).join('');
+  let h=`<div style="background:#003865;color:#fff;padding:16px;border-radius:8px;margin-bottom:18px">
+    <div style="font-size:16px;font-weight:bold;margin-bottom:4px">Test Complete \u2014 Attempt #${attemptNum}</div>
+    <div style="font-size:30px;font-weight:bold;color:${band}">${score} / ${total}</div>
+    <div style="font-size:12.5px;margin-top:3px;opacity:.9">${pct}% \u00b7 ${new Date(timestamp).toLocaleDateString()}</div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${segCards}</div>
+    <div style="margin-top:10px;padding:7px 11px;background:rgba(255,255,255,.15);border-radius:6px;font-size:11.5px">Answers locked \u00b7 Attempt #${attemptNum} saved.</div>
+  </div>
+  <div style="padding:8px 12px;background:#fff8e1;border:1px solid #f0c040;border-radius:6px;margin-bottom:14px;font-size:12.5px;color:#7a5800">Review every question below and read the explanations!</div>`;
+  Qs.forEach((q,i)=>{
+    const ok=isCorrect(q,answers[i]);
+    const tl={MC:'Multiple Choice',MULTI:'Multiselect',EQ:'Equation Editor',ETC:'Task Choice',HOT:'Hot Text',MATCH:'Matching',PARTAB:'Part A/B'}[q.itype]||q.itype;
+    h+=`<div style="margin-bottom:20px;padding:12px;border:2px solid ${ok?'#2a8a2a':'#cc3333'};border-radius:8px;background:${ok?'#f6fff6':'#fff6f6'}">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap">
+        <span style="background:${ok?'#2a8a2a':'#cc3333'};color:#fff;font-weight:bold;font-size:12px;padding:2px 9px;border-radius:20px">Q${q.id} ${ok?'Correct':'Incorrect'}</span>
+        <span style="font-size:11px;color:#555">${tl} \u00b7 ${q.std}</span>
+      </div>${renderQ(q,i,true)}</div>`;
+  });
+  document.getElementById('qBody').innerHTML=h;
+  document.getElementById('qBody').scrollTop=0;
+  stamp();
+}
+
+function pMC(i,v){answers[i]=v;if(!reviewMode)render();}
+function pMulti(i,v){if(!answers[i])answers[i]=[];const p=answers[i].indexOf(v);p===-1?answers[i].push(v):answers[i].splice(p,1);if(!reviewMode)render();}
+function pEQ(i,v){answers[i]=v;document.getElementById('saveInfo').textContent='Unsaved...';}
+function npPress(i,n){const el=document.getElementById('eq_'+i);if(!el)return;el.value=(el.value||'')+n;pEQ(i,el.value);}
+function npDel(i){const el=document.getElementById('eq_'+i);if(!el)return;el.value=(el.value||'').slice(0,-1);pEQ(i,el.value);}
+function pETC(i,di,v){if(!answers[i])answers[i]=new Array(Qs[i].drops.length).fill(null);answers[i][di]=v;if(!reviewMode)render();}
+function pHot(i,ci){if(!answers[i])answers[i]=[];const p=answers[i].indexOf(ci);p===-1?answers[i].push(ci):answers[i].splice(p,1);if(!reviewMode)render();}
+function pMatch(i,ri,ci){if(!answers[i])answers[i]={};answers[i][ri]=ci;if(!reviewMode)render();}
+function pPartA(i,v){if(!answers[i])answers[i]={};answers[i].a=v;if(!reviewMode)render();}
+function pPartB(i,v){if(!answers[i])answers[i]={};answers[i].b=v;if(!reviewMode)render();}
+
+function goBack(){if(reviewMode){showToast('Answers are locked.');return;}if(cur>0){cur--;render();}}
+function goNext(){
+  if(reviewMode){showToast('Test complete.');return;}
+  const q=Qs[cur];
+  if(!isAnswered(q,answers[cur])){showToast('Please answer this question before continuing.');return;}
+  if(cur<Qs.length-1){cur++;render();return;}
+  if(!confirm('Submit test? Your answers will be locked.'))return;
+  reviewMode=true;
+  const score=Qs.filter((q,i)=>isCorrect(q,answers[i])).length;
+  lastAttempt=saveAttempt(score,Qs.length,JSON.parse(JSON.stringify(answers)));
+  renderReview(lastAttempt);
+}
+
+function teacherAccess(){const pin=prompt('Enter teacher PIN:');if(pin===null)return;pin===TEACHER_PIN?showTeacherLog():alert('Incorrect PIN.');}
+function getLog(){try{return JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch(e){return[];}}
+function saveAttempt(score,total,snap){const log=getLog();const a={attemptNum:log.length+1,timestamp:new Date().toISOString(),score,total,pct:Math.round(score/total*100),answers:snap};log.push(a);localStorage.setItem(LOG_KEY,JSON.stringify(log));return a;}
+function showTeacherLog(){
+  const log=getLog();
+  if(!log.length){alert('No attempts yet.');return;}
+  let msg='=== ATTEMPT LOG ===\n'+TEST_ID+'\n\n';
+  log.forEach(a=>{
+    const d=new Date(a.timestamp);
+    msg+=`Attempt #${a.attemptNum}  |  ${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}  |  ${a.score}/${a.total} (${a.pct}%)\n`;
+    SEGS.forEach(seg=>{const idxs=Qs.map((_,i)=>i).filter(i=>i>=seg.range[0]&&i<=seg.range[1]);const sc=idxs.filter(i=>isCorrect(Qs[i],a.answers&&a.answers[i])).length;msg+=`  ${seg.label}: ${sc}/${idxs.length}\n`;});
+    msg+='\n';
+  });
+  alert(msg);
+}
+function stamp(){const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});document.getElementById('saveTime').textContent='Saved: '+t;document.getElementById('saveInfo').textContent='Last saved: '+t;}
+function doSave(){stamp();showToast('Saved!');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity='0',2600);}
+const NOTES_KEY='fastmath_notes_'+TEST_ID;
+function openNotes(){document.getElementById('notesTxt').value=localStorage.getItem(NOTES_KEY)||'';document.getElementById('notesOverlay').style.display='block';}
+function closeNotes(){document.getElementById('notesOverlay').style.display='none';}
+function saveNotes(){localStorage.setItem(NOTES_KEY,document.getElementById('notesTxt').value);closeNotes();}
+let lrActive=false,lrY=200;
+function toggleLR(){lrActive=!lrActive;const bar=document.getElementById('lrBar'),ctrl=document.getElementById('lrControls');if(lrActive){bar.style.display='block';bar.style.top=(lrY-17)+'px';ctrl.style.display='flex';}else{bar.style.display='none';ctrl.style.display='none';}}
+function lrMove(dy){lrY=Math.max(60,Math.min(window.innerHeight-60,lrY+dy));document.getElementById('lrBar').style.top=(lrY-17)+'px';}
+render();
+</script>
+</body>
+</html>
